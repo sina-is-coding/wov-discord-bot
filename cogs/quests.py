@@ -160,30 +160,33 @@ class Quests(commands.Cog):
             name = await api.fetch_player_name(pid)
 
 
-            # check the users bank account
+            # check the users bank account and if they're (co)leader
             member_data = members_col.find_one({"_id": pid})
+
             if not member_data:
                 poor_participants.append(f"`{name}` (no bank account found)")
                 if not force:
                     continue
 
-            # gold quest (500 Gold needed)
-            if is_gold_quest:
-                balance = member_data.get("balance_gold", 0)
-
-                if balance < 500:
-                    poor_participants.append(f"`{name}` ({balance}/500 gold)")
-                    if not force:
-                        continue
-            
-            # gem quest (variable costs)
             else:
-                balance = member_data.get("balance_gems", 0)
+                # gold quest: leaders and co-leaders don't have to pay
+                if is_gold_quest:
+                    if not member_data.get("isLeader", False) and not member_data.get("isCoLeader", False):
+                        balance = member_data.get("balance_gold", 0)
 
-                if balance < gem_cost:
-                    poor_participants.append(f"`{name}` ({balance}/{gem_cost} gems)")
-                    if not force:
-                        continue
+                        if balance < 500:
+                            poor_participants.append(f"`{name}` ({balance}/500 gold)")
+                            if not force:
+                                continue
+
+                # gem quest: everyone has to pay, including leaders and co-leaders
+                else:
+                    balance = member_data.get("balance_gems", 0)
+
+                    if balance < gem_cost:
+                        poor_participants.append(f"`{name}` ({balance}/{gem_cost} gems)")
+                        if not force:
+                            continue
 
             # activate in game
             if await api.change_quest_participation(pid, True):
