@@ -77,6 +77,15 @@ class General(commands.Cog):
             inline=False
         )
 
+        # members
+        embed.add_field(
+            name="👥 Members",
+            value=(
+                f"`{prefix} info <wov_username>` - show player information and name history\n"
+            ),
+            inline=False
+        )
+
         # milestones
         # embed.add_field(
         #    name="🎉 Milestones",
