@@ -62,6 +62,7 @@ quests_col = db["quests"]
 # - balance_gold (int): Gold balance
 # - is_active (bool): Whether the user is an active clan member (changes to "false" when a user leaves the clan)
 # - username (string): Wolvesville username
+# - username_history (array): List of previous usernames with timestamps, stored as objects with "username" and "until" fields
         # Example: 
         #       {
         #       "_id": "abcdefgh-ijkl-mnop-qrst-uvwxyz123456",
@@ -69,6 +70,12 @@ quests_col = db["quests"]
         #       "balance_gold": 1500,
         #       "is_active": true,
         #       "username": "pokemosh"
+        #        username_history: [
+        #                {
+        #                username: 'Wirrlicht',
+        #                until: ISODate('2025-12-27T12:42:25.466Z')
+        #                }
+        #            ]
         #       }
 members_col = db["members"]
 # ==================================================
